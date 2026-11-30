@@ -1,0 +1,815 @@
+/* =========================================================
+   南枝 NANZHI · 全局样式
+   简约高级 / 留白 / 低饱和
+   ========================================================= */
+
+:root {
+  /* 品牌色板 */
+  --nz-bg: #faf8f5;
+  --nz-surface: #ffffff;
+  --nz-cream: #f2ece4;
+  --nz-sand: #e9e1d6;
+  --nz-ink: #2c2621;
+  --nz-ink-soft: #5a5048;
+  --nz-muted: #9a8b7e;
+  --nz-line: #e5ded5;
+  --nz-brown: #4a3b32;
+  --nz-sage: #8e9a88;
+  --nz-clay: #c3a899;
+  --nz-danger: #b3443a;
+
+  /* 字体 */
+  --nz-serif: 'Songti SC', 'STSong', 'Noto Serif SC', 'Source Han Serif SC',
+    Georgia, 'Times New Roman', serif;
+  --nz-sans: 'PingFang SC', 'Helvetica Neue', 'Hiragino Sans GB',
+    'Microsoft YaHei', Arial, sans-serif;
+
+  /* 节奏 */
+  --nz-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --nz-container: 1240px;
+  --nz-header-h: 76px;
+
+  /* Element Plus 主题映射 */
+  --el-color-primary: #4a3b32;
+  --el-color-primary-light-3: #7a685b;
+  --el-color-primary-light-5: #a0938a;
+  --el-color-primary-light-7: #c6bcb4;
+  --el-color-primary-light-8: #dcd5cf;
+  --el-color-primary-light-9: #efeae5;
+  --el-color-primary-dark-2: #33281f;
+
+  /* 校验/错误色：低饱和砖红，替代 Element Plus 默认亮红 */
+  --el-color-danger: #b3443a;
+  --el-color-danger-light-3: #c46a61;
+  --el-color-danger-light-5: #d29790;
+  --el-color-danger-light-7: #e3c4c0;
+  --el-color-danger-light-8: #ecd4d1;
+  --el-color-danger-light-9: #f5e8e6;
+  --el-color-danger-dark-2: #8f362e;
+  --el-color-error: #b3443a;
+  --el-color-error-light-3: #c46a61;
+  --el-color-error-light-5: #d29790;
+  --el-color-error-light-7: #e3c4c0;
+  --el-color-error-light-8: #ecd4d1;
+  --el-color-error-light-9: #f5e8e6;
+  --el-color-error-dark-2: #8f362e;
+
+  --el-text-color-primary: #2c2621;
+  --el-text-color-regular: #5a5048;
+  --el-text-color-secondary: #9a8b7e;
+  --el-text-color-placeholder: #ada093;
+  --el-border-color: #e5ded5;
+  --el-border-color-light: #eae4dc;
+  --el-border-color-lighter: #f0ebe5;
+  --el-fill-color-blank: #ffffff;
+  --el-bg-color-page: #faf8f5;
+  --el-font-family: var(--nz-sans);
+  --el-border-radius-base: 0;
+  --el-border-radius-small: 0;
+  --el-box-shadow-light: 0 8px 30px rgba(74, 59, 50, 0.08);
+}
+
+/* ================= 滚动条 ================= */
+/* 始终预留滚动条位置，避免遮罩/弹层锁定滚动时内容左右位移 */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* Firefox 用标准属性，其余浏览器用 ::-webkit-scrollbar，避免 Chrome 忽略自定义样式 */
+@supports (-moz-appearance: none) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #cfc5b8 #f4efe8;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f4efe8;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cfc5b8;
+  border: 2px solid #f4efe8;
+  border-radius: 999px;
+  transition: background 0.3s var(--nz-ease);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8947f;
+}
+
+::-webkit-scrollbar-corner {
+  background: #f4efe8;
+  border-radius: 999px;
+}
+
+/* ================= 基础重置 ================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--nz-sans);
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--nz-ink);
+  background-color: var(--nz-bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* 弹层锁定滚动时保留滚动条位置，避免页面左右位移 */
+body.el-popup-parent--hidden {
+  width: 100% !important;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+p,
+figure {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* 移动端点击时不要出现浏览器默认的蓝色高亮 / 焦点框（键盘导航仍保留） */
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible),
+[role='button']:focus:not(:focus-visible) {
+  outline: none;
+}
+
+::selection {
+  background: var(--nz-brown);
+  color: #fff;
+}
+
+/* ================= 排版工具 ================= */
+.nz-container {
+  width: min(var(--nz-container), 90vw);
+  margin-inline: auto;
+}
+
+.nz-container--wide {
+  width: min(1440px, 94vw);
+  margin-inline: auto;
+}
+
+.nz-serif {
+  font-family: var(--nz-serif);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.nz-eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--nz-muted);
+}
+
+.nz-title {
+  font-family: var(--nz-serif);
+  font-weight: 400;
+  font-size: clamp(26px, 3.2vw, 40px);
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+}
+
+.nz-subtitle {
+  font-size: 14px;
+  color: var(--nz-muted);
+  letter-spacing: 0.06em;
+}
+
+.nz-text-muted {
+  color: var(--nz-muted);
+}
+
+.nz-divider {
+  height: 1px;
+  border: 0;
+  margin: 0;
+  background: var(--nz-line);
+}
+
+/* ================= 区块 ================= */
+.nz-section {
+  padding: clamp(56px, 8vw, 112px) 0;
+}
+
+.nz-section--cream {
+  background: var(--nz-cream);
+}
+
+.nz-section--tight {
+  padding: clamp(40px, 5vw, 64px) 0;
+}
+
+.nz-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+
+.nz-section-head__text {
+  max-width: 620px;
+}
+
+.nz-section-head .nz-title {
+  margin-top: 12px;
+}
+
+/* ================= 按钮 ================= */
+.nz-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 30px;
+  border: 1px solid var(--nz-brown);
+  background: var(--nz-brown);
+  color: #fff;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+}
+
+.nz-btn--ghost {
+  background: transparent;
+  color: var(--nz-brown);
+}
+
+.nz-btn--light {
+  border-color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--nz-ink);
+}
+
+.nz-btn--sm {
+  min-height: 38px;
+  padding: 0 20px;
+  font-size: 12px;
+}
+
+.nz-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: var(--nz-ink-soft);
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--nz-line);
+  transition: all 0.3s var(--nz-ease);
+}
+
+.nz-link:hover {
+  color: var(--nz-brown);
+  border-color: var(--nz-brown);
+  gap: 14px;
+}
+
+/* ================= 商品网格 ================= */
+.nz-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 2.4vw, 32px);
+}
+
+.nz-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 1024px) {
+  .nz-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .nz-grid,
+  .nz-grid--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+/* ================= 通用卡片/表单外壳 ================= */
+.nz-panel {
+  background: var(--nz-surface);
+  border: 1px solid var(--nz-line);
+  padding: clamp(24px, 4vw, 48px);
+}
+
+.nz-note {
+  font-size: 12px;
+  line-height: 1.9;
+  color: var(--nz-muted);
+}
+
+/* ================= Element Plus 风格覆盖 ================= */
+.el-button {
+  height: auto;
+  min-height: 42px;
+  padding: 0 24px;
+  border-radius: 0;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  transition: all 0.3s var(--nz-ease);
+}
+
+.el-button--large {
+  min-height: 48px;
+  padding: 0 32px;
+}
+
+.el-button--small {
+  min-height: 34px;
+  padding: 0 14px;
+  font-size: 12px;
+}
+
+.el-button--primary {
+  --el-button-bg-color: var(--nz-brown);
+  --el-button-border-color: var(--nz-brown);
+  --el-button-hover-bg-color: #6a564a;
+  --el-button-hover-border-color: #6a564a;
+  --el-button-active-bg-color: #33281f;
+  --el-button-active-border-color: #33281f;
+}
+
+.el-input__wrapper,
+.el-textarea__inner,
+.el-select__wrapper {
+  border-radius: 0;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--nz-line) inset;
+  padding: 6px 12px;
+}
+
+.el-input__wrapper.is-focus,
+.el-select__wrapper.is-focused,
+.el-textarea__inner:focus {
+  box-shadow: 0 0 0 1px var(--nz-brown) inset;
+}
+
+.el-textarea__inner {
+  font-family: var(--nz-sans);
+  line-height: 1.8;
+  padding: 12px;
+}
+
+.el-form-item__label {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--nz-ink-soft);
+}
+
+.el-checkbox,
+.el-radio {
+  --el-checkbox-checked-text-color: var(--nz-brown);
+  --el-radio-checked-text-color: var(--nz-brown);
+}
+
+.el-checkbox__input.is-checked .el-checkbox__inner,
+.el-radio__input.is-checked .el-radio__inner {
+  background-color: var(--nz-brown);
+  border-color: var(--nz-brown);
+}
+
+.el-pagination.is-background .el-pager li {
+  border-radius: 0;
+  background: transparent;
+  border: 1px solid var(--nz-line);
+  font-weight: 400;
+}
+
+.el-pagination.is-background .el-pager li.is-active {
+  background: var(--nz-brown);
+  border-color: var(--nz-brown);
+}
+
+.el-pagination.is-background .btn-prev,
+.el-pagination.is-background .btn-next {
+  border-radius: 0;
+  background: transparent;
+  border: 1px solid var(--nz-line);
+}
+
+.el-tag {
+  border-radius: 0;
+  letter-spacing: 0.1em;
+}
+
+.el-drawer__header {
+  margin-bottom: 0;
+  padding: 22px 24px;
+  border-bottom: 1px solid var(--nz-line);
+  color: var(--nz-ink);
+}
+
+.el-dialog {
+  border-radius: 0;
+}
+
+.el-message {
+  --el-message-bg-color: #faf8f5;
+  --el-message-border-color: var(--nz-line);
+  --el-message-text-color: var(--nz-ink-soft);
+  min-width: 0;
+  /* 顶部提示信息避开固定菜单栏 */
+  margin-top: calc(var(--nz-header-h) + 8px);
+  padding: 10px 16px;
+  border: 1px solid var(--nz-line);
+  border-radius: 0;
+  background: #faf8f5;
+  box-shadow: 0 12px 30px rgba(74, 59, 50, 0.08);
+}
+
+.el-message .el-message__content {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--nz-ink-soft);
+}
+
+.el-message--success .el-message__icon {
+  color: var(--nz-sage);
+}
+
+.el-message--warning .el-message__icon {
+  color: var(--nz-clay);
+}
+
+.el-message--error .el-message__icon {
+  color: #a9786a;
+}
+
+.el-rate {
+  --el-rate-fill-color: var(--nz-brown);
+  --el-rate-void-color: var(--nz-line);
+}
+
+.el-carousel__indicator .el-carousel__button {
+  width: 26px;
+  height: 2px;
+  background: var(--nz-ink-soft);
+}
+
+.el-empty__description p {
+  color: var(--nz-muted);
+  letter-spacing: 0.08em;
+}
+
+/* ================= 动效 ================= */
+/* ================= 动效 ================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.9s var(--nz-ease),
+    transform 0.9s var(--nz-ease);
+  will-change: opacity, transform;
+}
+
+.reveal.is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.28s var(--nz-ease);
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ================= 明信片下拉面板：贴合站点米色纸张风格 ================= */
+.postcard-select-popper.el-popper {
+  border: 1px solid #e3d3c2;
+  border-radius: 10px;
+  background: #fffdf8;
+  box-shadow: 0 16px 40px rgba(74, 59, 50, 0.12);
+}
+
+.postcard-select-popper .el-popper__arrow::before {
+  border-color: #e3d3c2;
+  background: #fffdf8;
+}
+
+.postcard-select-popper .el-select-dropdown__list {
+  padding: 6px;
+}
+
+.postcard-select-popper .el-select-dropdown__item {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 6px;
+  color: #5b4a3e;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+
+.postcard-select-popper .el-select-dropdown__item.is-hovering {
+  background: #f6ede2;
+}
+
+.postcard-select-popper .el-select-dropdown__item.is-selected {
+  background: #f3e7da;
+  color: #4a3b32;
+  font-weight: 400;
+}
+
+.postcard-select-popper .el-select-dropdown__item.is-selected::after {
+  color: #4a3b32;
+}
+
+.postcard-select-popper .el-select-dropdown__empty {
+  padding: 14px 12px;
+  color: #a08f80;
+  font-size: 12px;
+}
+
+.postcard-select-popper .el-scrollbar__bar {
+  opacity: 0.4;
+}
+
+/* ================= 日期区间选择面板（历史订单筛选） ================= */
+.nz-date-popper.el-popper {
+  border: 1px solid #e7d9c8;
+  border-radius: 10px;
+  background: #fffdf8;
+  box-shadow: 0 18px 44px rgba(74, 59, 50, 0.12);
+}
+
+.nz-date-popper .el-popper__arrow::before {
+  border-color: #e7d9c8;
+  background: #fffdf8;
+}
+
+/* 米棕主题变量：选中、区间、悬浮都跟着站点色走 */
+.nz-date-popper .el-date-range-picker,
+.nz-date-popper .el-date-picker {
+  --el-datepicker-text-color: #5b4a3e;
+  --el-datepicker-off-text-color: #b9aa9c;
+  --el-datepicker-header-text-color: #8a6753;
+  --el-datepicker-icon-color: #8a6753;
+  --el-datepicker-border-color: #e7d9c8;
+  --el-datepicker-inner-border-color: #ece0d2;
+  --el-datepicker-inrange-bg-color: #f6ece0;
+  --el-datepicker-inrange-hover-bg-color: #f0e2d0;
+  --el-datepicker-active-color: #4a3b32;
+  --el-datepicker-hover-text-color: #8a6753;
+  --el-datepicker-bg-color: #fffdf8;
+}
+
+.nz-date-popper .el-picker-panel {
+  background: #fffdf8;
+  color: #5b4a3e;
+}
+
+/* 整体尺寸缩小 */
+.nz-date-popper .el-date-range-picker {
+  width: 520px;
+}
+
+.nz-date-popper .el-date-range-picker__content {
+  width: 210px;
+  padding: 8px 10px 10px;
+}
+
+.nz-date-popper .el-date-range-picker__content.is-left {
+  border-right-color: #ece0d2;
+}
+
+.nz-date-popper .el-date-range-picker__header {
+  height: 30px;
+}
+
+.nz-date-popper .el-date-range-picker__header div {
+  margin-left: 34px;
+  margin-right: 34px;
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: #4c4038;
+}
+
+.nz-date-popper .el-date-range-picker__header-label {
+  margin: 0;
+  padding: 0 4px;
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 22px;
+  letter-spacing: 0.06em;
+  color: #4c4038;
+}
+
+.nz-date-popper .el-picker-panel__icon-btn {
+  margin-top: 3px;
+  padding: 1px 4px;
+  font-size: 11px;
+}
+
+.nz-date-popper .el-picker-panel__icon-btn:hover,
+.nz-date-popper .el-date-range-picker__header-label:hover {
+  color: var(--nz-brown);
+}
+
+/* 左侧快捷选择 */
+.nz-date-popper .el-picker-panel__sidebar {
+  width: 96px;
+  padding: 8px 6px;
+  border-right: 1px solid #ece0d2;
+  background: #faf6f0;
+}
+
+.nz-date-popper .el-picker-panel__sidebar::before {
+  content: '快捷选择';
+  display: block;
+  padding: 2px 8px 8px;
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  color: #b3a294;
+}
+
+.nz-date-popper .el-picker-panel__sidebar::after {
+  display: none;
+}
+
+.nz-date-popper .el-picker-panel__sidebar + .el-picker-panel__body {
+  margin-left: 96px;
+}
+
+.nz-date-popper .el-picker-panel__shortcut {
+  margin-bottom: 2px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  line-height: 1.7;
+  letter-spacing: 0.06em;
+  color: #6b5949;
+  transition:
+    background-color 0.2s var(--nz-ease),
+    color 0.2s var(--nz-ease);
+}
+
+.nz-date-popper .el-picker-panel__shortcut + .el-picker-panel__shortcut {
+  margin-top: 1px;
+}
+
+.nz-date-popper .el-picker-panel__shortcut:hover {
+  background: #f2e6d8;
+  color: #4a3b32;
+}
+
+.nz-date-popper .el-picker-panel__shortcut.active {
+  background: #4a3b32;
+  color: #fdf8f1;
+}
+
+/* 日期表格 */
+.nz-date-popper .el-date-table {
+  font-size: 11.5px;
+}
+
+.nz-date-popper .el-date-table th {
+  padding: 3px 0 4px;
+  border-bottom: 1px solid #f0e6da;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: #a5958a;
+}
+
+.nz-date-popper .el-date-table td {
+  width: 28px;
+  height: 28px;
+  padding: 2px 0;
+}
+
+.nz-date-popper .el-date-table td .el-date-table-cell {
+  height: 26px;
+  padding: 2px 0;
+}
+
+.nz-date-popper .el-date-table td .el-date-table-cell__text {
+  width: 22px;
+  height: 22px;
+  line-height: 22px;
+  font-size: 11.5px;
+}
+
+.nz-date-popper .el-date-table td.available:hover {
+  color: var(--nz-brown);
+}
+
+.nz-date-popper .el-date-table td.today .el-date-table-cell__text {
+  color: var(--nz-brown);
+  font-weight: 500;
+}
+
+.nz-date-popper .el-date-table td.in-range .el-date-table-cell,
+.nz-date-popper .el-date-table td.in-range .el-date-table-cell:hover {
+  background-color: #f6ece0;
+}
+
+.nz-date-popper .el-date-table td.start-date .el-date-table-cell,
+.nz-date-popper .el-date-table td.end-date .el-date-table-cell {
+  color: #fdf8f1;
+}
+
+.nz-date-popper .el-date-table td.start-date .el-date-table-cell__text,
+.nz-date-popper .el-date-table td.end-date .el-date-table-cell__text {
+  background-color: #4a3b32;
+}
+
+.nz-date-popper .el-date-table td.start-date .el-date-table-cell {
+  border-top-left-radius: 15px;
+  border-bottom-left-radius: 15px;
+  margin-left: 3px;
+}
+
+.nz-date-popper .el-date-table td.end-date .el-date-table-cell {
+  border-top-right-radius: 15px;
+  border-bottom-right-radius: 15px;
+  margin-right: 3px;
+}
+
+/* 面板底部按钮（若出现） */
+.nz-date-popper .el-picker-panel__footer {
+  padding: 6px 10px;
+  border-top: 1px solid #ece0d2;
+  background: #fffdf8;
+}
+
+.nz-date-popper .el-picker-panel__footer .el-button {
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.nz-date-popper .el-picker-panel__footer .el-button--primary {
+  border-color: var(--nz-brown);
+  background: var(--nz-brown);
+}
