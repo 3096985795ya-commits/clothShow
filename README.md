@@ -3,10 +3,10 @@
 ## 技术栈
 
 - Vite 8
-- Vue 3（`<script setup>` + Composition API）
-- Vue Router 4（history 模式、路由懒加载、404 兜底）
-- Pinia 状态管理（购物袋、浏览记录、登录态、互动投稿，均持久化到 localStorage）
-- Element Plus（中文语言包）
+- Vue 3
+- Vue Router 4
+- Pinia 状态管理
+- Element Plus
 
 ## 常用命令
 
@@ -20,7 +20,7 @@ npm run build    # 生产构建
 
 ### 首页 Banner
 
-<img src="./src/assets/pages_preview/1.png" alt="首页 Banner" width="100%" />
+<img src="./src/assets/pages_preview/1.webp" alt="首页 Banner" width="100%" />
 
 ### 首页 · 新品轮播
 
